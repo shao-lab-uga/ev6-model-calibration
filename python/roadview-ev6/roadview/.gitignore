@@ -1,0 +1,36 @@
+# Python development environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+# Local dyno recordings and measured time series (do not publish)
+*.mat
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.pickle
+*.pkl
+*.slx
+*.sldd
+data/
+results/ev6_data/
+results/ev6_raw/
+results/ev6_validation/
+results/ev6_simulation/
+results/ev6_outputs/
+results/high_speed/
+# Keep small curated reproducibility summaries in results/summaries/
+# LaTeX products
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Platform
+.DS_Store
+Thumbs.db

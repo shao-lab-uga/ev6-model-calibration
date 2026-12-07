@@ -1,0 +1,866 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Serif font with support for the engineering symbols used in this report.
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[letterpaper,top=0.83in,bottom=0.83in,left=0.81in,right=0.81in,headheight=16pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{seqsplit}
+\usepackage{tabularx}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{8em}
+\tolerance=2200
+\hbadness=2400 % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Headings already contain their section numbers in the retained research text.
+\setcounter{secnumdepth}{2} % numbers handled by LaTeX
+\setcounter{tocdepth}{2}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\definecolor{EVNavy}{HTML}{17365D}
+\definecolor{EVTeal}{HTML}{2CA6A4}
+\definecolor{EVMuted}{HTML}{5B6573}
+\titleformat{\section}{\sffamily\color{EVNavy}\bfseries\fontsize{14.5}{18.5}\selectfont}{\thesection}{0.72em}{}
+\titleformat{\subsection}{\sffamily\color{EVNavy}\bfseries\fontsize{11}{14}\selectfont}{\thesubsection}{0.72em}{}
+\titlespacing*{\section}{0pt}{1.38em plus 0.18em minus 0.10em}{0.55em}
+\titlespacing*{\subsection}{0pt}{0.94em plus 0.12em minus 0.08em}{0.37em}
+\captionsetup{font=small,labelfont={bf,color=EVNavy},justification=raggedright,singlelinecheck=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\scriptsize\color{EVMuted}UGA MSC LAB / 2023 KIA EV6 WIND AWD}
+\fancyhead[R]{\sffamily\scriptsize\color{EVMuted}ROADVIEW MODEL VALIDATION}
+\fancyfoot[R]{\sffamily\footnotesize\color{EVMuted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtcolorbox{keybox}[1][]{
+  colback=EVNavy!5,
+  colframe=EVNavy!55,
+  boxrule=0.65pt,
+  arc=1.5mm,
+  left=11pt,right=11pt,top=12pt,bottom=12pt,
+  fontupper=\small,
+  before skip=4pt,after skip=4pt,
+  #1
+}
+\AtBeginEnvironment{longtable}{\fontsize{8.5pt}{11.45pt}\selectfont\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.18}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt plus 1.1pt minus 0.6pt}
+\setstretch{1.105}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{13pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{7pt}
+\setlist[itemize]{leftmargin=1.5em,topsep=5pt,itemsep=3pt,parsep=1pt}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Kia EV6 Longitudinal Dynamics Validation in ROADVIEW},
+  pdfauthor={Sam Lim},
+  pdfcreator={XeLaTeX}}
+
+% Upload this .tex file together with the media/ directory to Overleaf.
+% Compiler: XeLaTeX (required for fontspec and Unicode engineering symbols).
+% The attached MATLAB script is separate: audit_EV6_simulink_parameters.m.
+\author{}
+\date{}
+
+\begin{document}
+\raggedbottom
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.64in}
+  {\color{EVNavy}\rule{\textwidth}{2.2pt}}\\[0.36in]
+  {\Huge\bfseries 2023 Kia EV6 Wind AWD\\[0.12in]
+  ROADVIEW Longitudinal Model\\[0.12in]
+  Validation and Parameter Comparison\par}
+  \vspace{0.30in}
+  {\Large Torque-Driven Vehicle Dynamics, Road-Load Sensitivity,\\[0.08in]
+  and Python--Simulink Model Assessment\par}
+  \vspace{0.34in}
+  {\color{EVNavy}\rule{0.72\textwidth}{0.8pt}}\\[0.43in]
+
+  \begin{keybox}[width=0.86\textwidth]
+    \centering
+    A physics-based validation of four Kia EV6 chassis-dynamometer recordings,
+    examining longitudinal speed prediction, wheel rotational dynamics,
+    force-balance consistency, and the physical parameters underlying
+    ROADVIEW and MATLAB/Simulink models.
+  \end{keybox}
+
+  \vfill
+  {\small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{Prepared by:} & Sam Lim \\
+    \textbf{Laboratory:} & UGA Mobility Systems Controls Laboratory \\
+    \textbf{Prepared for:} & Dr. Yunli Shao \\
+    \textbf{Vehicle Model:} & 2023 Kia EV6 Wind AWD, Dual Motor \\
+    \textbf{Date:} & October 26, 2026
+  \end{tabular}}
+  \vfill
+  {\color{EVNavy}\rule{\textwidth}{2.2pt}}
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section*{Abstract}\addcontentsline{toc}{section}{Abstract}\label{abstract}
+
+A torque-driven, open-loop longitudinal simulation of a 2023 Kia EV6 Wind AWD was evaluated using the ROADVIEW Python vehicle-dynamics framework and four dynamometer recordings acquired on 14 August 2026. Recorded axle torque histories were applied to four rotational wheel states, while ROADVIEW resolved tire forces, aerodynamic resistance, and chassis motion. Four 330 s evaluations showed substantially larger speed error on highway recordings (1.7422 and 1.7261 m/s RMSE) than on the two urban recordings (0.1809 and 0.2137 m/s) under the inherited baseline Cd = 0.28 and assumed frontal area 2.25 m². Raising Cd to 0.36 in an exploratory sensitivity case reduced the highway RMSE to approximately 0.746 and 0.741 m/s. Detailed highway auditing showed the mean model-minus-recorded acceleration residual over 215--300 s decreased from approximately +0.0315 to +0.0125 m/s², a $\sim$60\% reduction replicated across both highway runs. Force-balance bookkeeping closes to floating-point precision; measured-versus-simulated wheel-speed-gap comparisons suggest that large high-speed wheel-RPM errors are dominated by chassis-speed drift rather than a comparably large wheel-slip discrepancy. These results establish simulation consistency and a sensitive missing-resistance/torque-identification problem, not the physical EV6 aerodynamic drag coefficient. An offline audit of the final Simulink SLX revealed 2040 kg mass and CdA = 0.600 m² stored in the two 14DOF body alternatives, with MF wheel inertias 0.78--0.80 kg m², materially smaller than ROADVIEW's assumed 3.0--3.5 kg m². Because the Simulink model references external tire data and unresolved libraries, these are candidate stored values rather than confirmed compiled physics. The original dynamometer loading, equivalent inertia, actual test mass, and source definitions of the ActTq signals remain unverified.
+
+\subsection*{Research question}\label{research-question}
+
+How accurately does torque-driven ROADVIEW reproduce the observed EV6 longitudinal and wheel dynamics, and which modeling assumptions explain the remaining errors under the available experimental metadata?
+
+\subsection*{Key contributions}\label{key-contributions}
+
+\begin{itemize}
+\item
+  Converted four original high-frequency EV6 recordings into usable vehicle-speed, torque, wheel-speed, and acceleration histories.
+\item
+  Established reproducible open-loop comparisons and preserved a Cd = 0.28 baseline versus a Cd = 0.36 diagnostic sensitivity case.
+\item
+  Quantified cross-run highway acceleration bias, wheel-speed behavior, and internal force-balance consistency.
+\item
+  Identified critical provenance gaps that prevent assigning the residual to a unique physical road-load or drivetrain parameter.
+\end{itemize}
+
+\subsection*{Document organization}\label{document-organization}
+
+Sections 1--3 describe the data, the open-loop ROADVIEW signal flow, and evaluation method. Sections 4--6 report model performance and diagnostic interpretation. Section 7 compares available Python and Simulink parameters, and Sections 8--9 set out limitations, conclusions, and next actions. Appendix A records scripts and artifacts required for reproducibility.
+
+\section{Introduction and objective}\label{introduction-and-objective}
+
+Vehicle models intended for control evaluation must reproduce physically meaningful responses under known inputs and conditions. In this project, a ROADVIEW vehicle-dynamics implementation was driven by recorded EV6 torque signals rather than its inherited combustion-engine and transmission controls. The immediate task was to predict measured longitudinal speed and wheel rotational speed, quantify error over multiple dynamometer cycles, and diagnose where model and experimental behavior diverged.
+
+This Python effort complements a separate MATLAB/Simulink project that developed EV6 torque-allocation lookup tables and battery/energy calibrations. The present report covers ROADVIEW longitudinal vehicle dynamics; MATLAB battery-energy prediction results are not compared directly to the Python drivetrain because the models have different electrical and control boundaries. Section 7 compares the available physical-parameter evidence and identifies what must be extracted from the active Simulink plant. The tested trim is described as a 2023 EV6 Wind AWD in the project records, but the original dynamometer configuration has not been independently recovered.
+
+\section{Experimental data and provenance}\label{experimental-data-and-provenance}
+
+\subsection{Source recordings}\label{source-recordings}
+
+Four original recordings named standards\_test\_08142026\_001.mat through standards\_test\_08142026\_004.mat were acquired on 14 August 2026, with approximately millisecond-scale logging and 34 channels per recording. Preprocessed files were downsampled to approximately 100 Hz for Python use and interpolated onto a 1000 Hz model-integration grid.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Run}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Samples}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Logged duration}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Analysis role}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+001 & 1,433,737 & 1,433.793 s & Highway comparison \\
+002 & 1,428,146 & 1,428.202 s & Highway comparison \\
+003 & 621,577 & 621.601 s & City comparison / initial tests \\
+004 & 619,377 & 619.401 s & City cross-run comparison \\
+\end{longtable}
+
+Analysis inputs include VEH\_vEgo (chassis-speed reference), ActSpLF/LR/RF/RR\_rpm (four wheel-speed histories), ActTqLF/LR/RF/RR\_Nm (four torque-named histories), and smoothed vehicle acceleration derived from recorded speed. The individual corner torques were combined into front- and rear-axle sums during preprocessing. At present the physical measurement or estimation point of ActTq has not been confirmed.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{media/image1.png}
+\caption{Original recorded speed from Run 003, shown for the first 330 seconds. This is an input measurement, not a simulated ROADVIEW prediction.}
+\label{fig:source_speed}
+\end{figure}
+
+\subsection{Logging metadata and its limits}\label{logging-metadata-and-its-limits}
+
+The reviewed MAT metadata identifies a dSPACE ControlDesk 24.1 / SCALEXIO logging environment associated with Standards.sdf and Standards.rta; the torque channels appear under Model Root/CDLogging. Channel Description and separate Unit metadata are empty, so neither sensor provenance nor torque-measurement location can be recovered from these exports alone. The suffix ``\_Nm'' implies intended torque units but does not show whether the signal is measured wheel, roller, axle, motor, commanded, or estimated torque. Generic Bolt dynamometer scripts in the inherited MATLAB project cannot establish the EV6 dynamometer road-load settings.
+
+\section{ROADVIEW implementation and model assumptions}\label{roadview-implementation-and-model-assumptions}
+
+\subsection{Numerical setup and torque path}\label{numerical-setup-and-torque-path}
+
+The simulation initializes ROADVIEW at the first recorded longitudinal speed and initializes wheel angular velocities from the four recorded RPM channels. These initial conditions are distinct from feedback control: subsequent measured speed values do not correct the simulated speed. At each 1 ms integration step, front and rear recorded torque sums are interpolated and divided equally between left and right wheels. External rolling-resistance torque is subtracted at each wheel for forward motion, then the ROADVIEW wheel and body modules advance in sequence. This pathway bypasses the inherited BMW powertrain and torque converter; correctness depends on the unverified assumption that the incoming signals are wheel-equivalent axle-output torques.
+
+Wheel order is FL, RL, FR, RR in both ROADVIEW and the simulation audit. The current configuration has zero gearbox and driveshaft reflected inertias, even though inherited gear-ratio fields remain present in the YAML. The wheel/tire model computes longitudinal slip and tire force before angular-speed and chassis-state updates.
+
+\subsection{Open-loop ROADVIEW simulation sequence}\label{roadview-signal-flow}
+
+Figure~\ref{fig:roadview_open_loop} shows the actual sequence used in the Python validation. The measured axle-torque histories act as prescribed inputs; there is no driver or speed-error controller adjusting them. The simulation is nevertheless \emph{dynamically coupled}: wheel angular speed and chassis speed determine slip, and the resulting tire forces influence both subsequent wheel and body states. The measured chassis-speed history supplies initial conditions and a reference for \emph{post-run evaluation}, not feedback for control.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.985\linewidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex, font=\sffamily\scriptsize,
+  stage/.style={draw=EVNavy,line width=0.85pt,rounded corners=2.5pt,minimum height=0.95cm,inner sep=4.5pt,align=center,text centered,fill=EVNavy!5},
+  source/.style={stage,draw=EVTeal!80!black,fill=EVTeal!10},
+  result/.style={stage,fill=EVNavy!10},
+  forward/.style={-{Latex[length=2.4mm]},line width=0.85pt,draw=EVNavy},
+  observed/.style={-{Latex[length=2.25mm]},line width=0.82pt,draw=EVTeal!80!black,densely dashed},
+  feedback/.style={-{Latex[length=2.4mm]},line width=0.85pt,draw=EVNavy!85}
+]
+  % Main torque-driven forward path.  All labels are inside their stages.
+  \node[source,text width=2.04cm] (torque) at (1.25,0)
+    {Logged EV6\\front/rear torques};
+  \node[stage,text width=2.08cm] (prepare) at (4.20,0)
+    {Interpolate time\\split L/R; apply\\$T_{rr}$ resistance};
+  \node[stage,text width=2.08cm] (wheel) at (7.20,0)
+    {Wheel dynamics\\slip and tire forces\\$J_i\dot\omega_i$};
+  \node[stage,text width=2.10cm] (body) at (10.22,0)
+    {Chassis dynamics\\$\sum F_x-F_{\mathrm{aero}}$\\integrate $v_x$};
+  \node[result,text width=1.88cm] (output) at (13.20,0)
+    {Simulated speed\\and wheel RPM};
+  \draw[forward] (torque.east) -- (prepare.west);
+  \draw[forward] (prepare.east) -- (wheel.west);
+  \draw[forward] (wheel.east) -- (body.west);
+  \draw[forward] (body.east) -- (output.west);
+
+  % In-plant state coupling: independent of driver/speed feedback.
+  \draw[feedback] (body.south) -- (10.22,-1.54) -- (7.20,-1.54) -- (wheel.south);
+  \node[fill=white,inner sep=2pt,anchor=north,font=\sffamily\tiny,text=EVNavy]
+    at (8.71,-1.62) {plant state: $v_x$ and $F_z$};
+
+  % Reference signals and the one-time initialization branch.
+  \node[source,text width=2.20cm] (recorded) at (1.25,-3.00)
+    {Measured speed\\and four wheel RPM};
+  \node[stage,text width=2.05cm] (initial) at (4.20,-3.00)
+    {Set initial chassis\\and wheel states};
+  \node[result,text width=2.33cm] (compare) at (13.20,-3.00)
+    {Compare outputs\\RMSE, bias, gap};
+  \draw[observed] (recorded.east) -- (initial.west);
+  \draw[observed] (initial.north) -- (4.20,-2.20) -- (6.20,-2.20)
+     -- (6.20,-0.80) -- (wheel.south west);
+  \draw[forward] (output.south) -- (compare.north);
+
+  % Evaluation-only route, below the initializer and plant coupling.
+  \draw[observed] (recorded.south) -- (1.25,-4.08)
+     -- (13.20,-4.08) -- (compare.south);
+  \node[fill=white,inner sep=2pt,font=\sffamily\tiny,text=EVTeal!65!black]
+     at (8.35,-4.08) {recorded reference for evaluation only};
+\end{tikzpicture}}
+\caption{ROADVIEW torque-driven, open-loop validation. Solid arrows indicate the simulated physical sequence and the internal wheel--chassis state coupling. Dashed teal arrows provide initial conditions and an independent recorded reference for post-run evaluation; no speed-error controller adjusts the prescribed torque inputs.}
+\label{fig:roadview_open_loop}
+\end{figure}
+
+\subsection{Principal equations}\label{principal-equations}
+
+For wheel $i$, the separate external resistance torque (applied during forward motion) is
+\begin{equation}
+T_{rr,i}=C_{rr}F_{z,i}r_i, \qquad C_{rr}=0.006.
+\end{equation}
+With gearbox and driveshaft reflected inertias set to zero for the direct-wheel-input case, ROADVIEW advances wheel speed from
+\begin{equation}
+J_i\dot{\omega}_i=T_{\mathrm{input},i}-F_{x,i}r_i-T_{rr,i}.
+\end{equation}
+The chassis longitudinal acceleration state uses
+\begin{equation}
+m a_x=\sum_{i=1}^4 F_{x,i}-\frac{1}{2}\rho C_d A v_x^2.
+\end{equation}
+The body velocity update additionally includes lateral-velocity/yaw-rate coupling; therefore acceleration-state residuals and speed-derived residuals need not coincide exactly in all intervals.
+
+The standard drag relationship depends on the product C\_d A; changing Cd while A is held fixed should be interpreted as adjusting effective speed-squared resistance, not independently identifying a physical drag coefficient.
+
+\subsection{Parameter table}\label{parameter-table}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Current setting}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Evidence status}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Body mass & 2042.08 kg & Assumed curb-mass proxy; not weighed test mass \\
+Drag coefficient & 0.28 baseline; 0.36 diagnostic & Not independently identified from EV6 test \\
+Frontal area & 2.25 m² & Inherited BMW-oriented value; not EV6-verified \\
+Air density & 1.2 kg/m³ & Assumed \\
+Rolling resistance & Crr = 0.006 applied externally & Empirical diagnostic; no dyno road-load certificate \\
+Wheel radius & ≈ 0.3595--0.3596 m & Estimated / specified in YAML \\
+Wheel inertia & 3.0 kg·m² front; 3.5 kg·m² rear, each wheel & Assumed effective values \\
+Drive-line reflected inertia & 0 in the selected YAML & Deliberately disabled for direct wheel torque path \\
+\end{longtable}
+
+Under a low-slip approximation, the four wheel inertias contribute an equivalent translational inertia:
+\begin{equation}
+m_{\mathrm{eff}}\approx m+\sum_{i=1}^4\frac{J_i}{r_i^2}
+=2042.08+100.55\approx2142.63\ \mathrm{kg}.
+\end{equation} This near-rolling approximation is close to the separately fitted 1-D effective mass near 2151.4 kg. The agreement may reflect compensating assumptions and is not evidence of the dynamometer's programmed inertia or the true wheel inertias. The body mass must not be increased by that rotational contribution while explicit wheel rotational inertia remains in ROADVIEW.
+
+Implementation note. The internal YAML rolling\_resistance\_coefficient is zero. The audit applies T\_rr externally; setting both terms nonzero would add resistance twice. The initial wheel-load sum is below vehicle weight before the first update ($\sim$16.13 kN versus 20.03 kN) and corrects immediately thereafter; this remains a documented initialization limitation, not an identified sustained highway bias.
+
+\section{Evaluation and error definitions}\label{evaluation-and-error-definitions}
+
+Simulation-to-recorded errors were computed over 330 s from each original recording, on a common 1 ms integration grid. Define the chassis-speed error and its summary metrics as
+\begin{align}
+e_v(t)&=v_{\mathrm{sim}}(t)-v_{\mathrm{recorded}}(t),\\
+\mathrm{RMSE}_v&=\sqrt{\frac{1}{N}\sum_{k=1}^N e_v(t_k)^2},\\
+\mathrm{MAE}_v&=\frac{1}{N}\sum_{k=1}^N|e_v(t_k)|,\qquad
+\mathrm{bias}_v=\frac{1}{N}\sum_{k=1}^N e_v(t_k).
+\end{align}
+The approximately 100 Hz preprocessed signals are interpolated onto the 1000 Hz model grid. Consequently, 1000 Hz RMSE summaries describe the numerical trajectory comparison; they do not imply 1000 statistically independent experimental observations per second.
+
+Wheel-RPM error is computed per wheel. The surface-speed gap is $g_i(t)=r_i\omega_i(t)-v_x(t)$. Comparing simulated and recorded g\_i separates wheel-to-chassis rotational behavior from the absolute chassis-speed offset; this comparison remains conditional on the assumed tire radii and the measurement meaning of the wheel-speed channels.
+
+The force audit logs tire-force sum, aerodynamic resistance, net force, and ROADVIEW acceleration at 100 Hz. Its closure diagnostic ΣF\_x − F\_aero − m a\_x should be near zero by implementation design. The acceleration residual is a\_model − a\_recorded, with recorded acceleration obtained by differentiating a smoothed speed trace. The force-equivalent residual m(a\_model − a\_recorded) is not a directly measured missing road-load force.
+
+\section{Longitudinal speed validation}\label{longitudinal-speed-validation}
+
+\subsection{Four-run results}\label{four-run-results}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Recording}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cd 0.28: RMSE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cd 0.36: RMSE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{RMSE reduction}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+001 · highway & 1.7422 m/s & 0.7456 m/s & 57.2\% \\
+002 · highway & 1.7261 m/s & 0.7407 m/s & 57.1\% \\
+003 · city & 0.1809 m/s & 0.0920 m/s & 49.2\% \\
+004 · city & 0.2137 m/s & 0.1182 m/s & 44.7\% \\
+\end{longtable}
+
+Values are from the recorded 330-second sensitivity/validation outputs. The Cd = 0.36 entries are diagnostic performance, not physical identification. Values shown rounded to four significant decimal places.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{media/image2.png}
+\caption{Full 330-second speed RMSE by run and drag sensitivity setting. Left and right panels use different vertical scales so both driving regimes remain readable.}
+\label{fig:speed_rmse}
+\end{figure}
+
+The city recordings show substantially lower absolute errors under the baseline assumptions. Both highway recordings show almost the same magnitude of overprediction, suggesting a reproducible issue shared by their operating regime and modeling assumptions. Because these drive cycles are related and the configurations were examined during development, the results should be reported as cross-run sensitivity and development validation, not untouched out-of-sample generalization.
+
+\subsection{Error accumulation in highway operation}\label{error-accumulation-in-highway-operation}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Run 001 interval}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mean speed bias}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chassis speed RMSE}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretation}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0--30 s & +0.0502 m/s & 0.0577 m/s & Small early error \\
+30--120 s & +0.5138 m/s & 0.6011 m/s & Accumulating overprediction \\
+120--215 s & +0.4187 m/s & 0.5428 m/s & Positive bias persists \\
+215--300 s & +2.3608 m/s & 2.4917 m/s & Major high-speed divergence \\
+300--330 s & +3.7101 m/s & 3.7107 m/s & Large inherited speed offset \\
+\end{longtable}
+
+By 330 s, the baseline simulated speed exceeds the recorded speed by +3.7399 m/s in Run 001 and +3.7250 m/s in Run 002. In the Cd = 0.36 sensitivity case, these endpoint errors fall to +1.5933 and +1.5801 m/s (about 57.4\% and 57.6\% reductions). This is a model-fitting improvement, not direct evidence that aerodynamic drag alone caused the bias.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{media/image3.png}
+\caption{Final accumulated highway-speed error at 330 s under the baseline and drag-sensitivity settings. Positive error indicates that ROADVIEW predicts a faster vehicle.}
+\label{fig:endpoint_speed_error}
+\end{figure}
+
+\section{Wheel and force-balance diagnostics}\label{wheel-and-force-balance-diagnostics}
+
+\subsection{Wheel-speed evidence}\label{wheel-speed-evidence}
+
+The 30-second Run 003 diagnostic produced a full-window chassis-speed RMSE of 0.0329 m/s. The four wheel-RPM RMSE values, evaluated for recorded speeds above 2 m/s, ranged from 0.771 to 0.868 rpm. These are different sample selections and should not be interpreted as one jointly filtered metric. In the extended 330-second Run 003, chassis-speed RMSE rose to 0.1809 m/s. The recorded and simulated rear surface-speed gaps differed more than those of the front axle, but the mean gap discrepancies did not grow monotonically with time.
+
+For Run 001 at 300--330 s, chassis-speed RMSE was 3.7107 m/s and mean speed bias +3.7101 m/s, while front and rear wheel-RPM RMSE were approximately 98.52 and 98.05 rpm. Using r ≈ 0.3596 m, a 3.7107 m/s chassis-speed discrepancy corresponds to $\sim$98.6 rpm: close to the observed wheel-RPM errors. The mean front wheel-to-chassis surface-speed-gap difference was $-0.0006$ m/s during this interval. Thus, most of the large wheel-RPM discrepancy can be accounted for by the chassis-speed discrepancy; wheel slip, torque sensing, and rear-wheel transients remain separate unresolved uncertainties.
+
+\subsection{Highway force closure and acceleration bias}\label{highway-force-closure-and-acceleration-bias}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Run / Cd}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mean wheel Fx}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mean aero drag}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mean net Fx}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mean a residual}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+001 / 0.28 & 311.08 N & 261.43 N & 49.65 N & +0.03137 m/s² \\
+001 / 0.36 & 312.99 N & 302.09 N & 10.90 N & +0.01239 m/s² \\
+002 / 0.28 & 330.71 N & 259.49 N & 71.22 N & +0.03168 m/s² \\
+002 / 0.36 & 332.63 N & 300.40 N & 32.23 N & +0.01259 m/s² \\
+\end{longtable}
+
+Table values are averages over the 215--300-second window; aerodynamic drag is evaluated at each configuration's simulated speed. ``Mean a residual'' = modeled longitudinal acceleration − acceleration derived from smoothed recorded speed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{media/image4.png}
+\caption{Mean model-minus-recorded highway acceleration residual over 215--300 s. Its positive bias decreases by approximately 60\% in both runs when $C_d$ is increased from 0.28 to 0.36.}
+\label{fig:accel_residual}
+\end{figure}
+
+The mean acceleration residual decreases by 60.5\% in Run 001 and 60.3\% in Run 002. The corresponding mass-scaled, model-dependent acceleration residual falls from about 64 N to about 25 N in both runs. Over this interval the simulated mean wheel-force change is only $\sim$+1.9 N, while the simulated aerodynamic drag rises $\sim$40.7--40.9 N. The resulting reduction in net forward force explains the reduction in acceleration overprediction within the model.
+
+Maximum logged ROADVIEW force-closure error is on the order of 10⁻¹³ N for these runs, consistent with floating-point roundoff. This verifies that the audit reproduces the same force equation as ROADVIEW; it is not an independent test of the real dynamometer resistance or true tire forces.
+
+\subsection{End-of-window behavior and derivative checks}\label{end-of-window-behavior-and-derivative-checks}
+
+In both highway runs, mean longitudinal wheel force turns negative over 300--330 s (approximately −834 N in Run 001 and −807 N in Run 002 for Cd = 0.28). The large positive speed offset persists despite much smaller mean acceleration residuals during part of this interval; accumulated earlier velocity error does not disappear immediately when acceleration bias changes. The sign and magnitude of a smoothed acceleration residual depend on the chosen end window: for Run 002 with Cd = 0.36, the 300--330 s summary gave −0.003027 m/s², whereas the 300--329.5 s subset gave +0.003197 m/s². If the two summaries use identical sample definitions apart from the last 0.5 s, their difference implies an average residual near $-0.37\,\mathrm{m/s^2}$ over that brief excluded segment. This is an inference from aggregated means, not a separately measured event: inspect the time-resolved traces and smoothing endpoints before attributing it to braking or model physics.
+
+For the 215--300 s Run 002 diagnostic (Cd = 0.36), the logged acceleration residual was +0.012588 m/s²; differentiating simulated and recorded speed gave +0.012700 m/s². The speed-derived estimate integrated over 85 s predicts +1.0795 m/s growth in speed error, consistent with the observed +1.0802 m/s. This corroborates the principal high-speed drift interpretation while recognizing filtering and coupling differences.
+
+\subsection{Related conditional wheel-torque force inference}\label{related-conditional-wheel-torque-force-inference}
+
+An earlier conditional torque/RPM diagnostic reconstructed tire force from logged torque, assumed wheel inertia, and differentiated wheel RPM. Conditional force RMSE against simulated tire force was about 7.9--8.7 N across the highway cases, with correlations above 0.9997. These values test shared numerical assumptions; because the reconstruction uses the same assumed radii, torque semantics and inertia as the simulation, they do not independently verify tire force. A separately defined, recorded-speed-based residual averaged approximately 50.43 N and 50.48 N for Runs 001/002 at Cd = 0.36; it is not the same as the $\sim$25 N mass-scaled simulated-acceleration residual and must not be described as an observed external dyno load.
+
+\section{Python ROADVIEW vs. Simulink: parameter audit}\label{roadview-versus-matlabsimulink-parameter-and-architecture-audit}
+
+An additional investigation compared the retained Python ROADVIEW assumptions against the separately developed EV6 Simulink workflow. The original source-code audit did not resolve embedded plant parameters, so the actual final SLX was scanned offline and its stored XML block-mask expressions indexed. The 23 October 2026 audit read all 328 XML files and identified 5,184 stored blocks and 4,618 candidate parameter entries (4,700 CSV rows including metadata). The stored model selects the Veh14DOF vehicle-dynamics branch and labels the Magic Formula (MF) tire branch as selected. This permits a substantive comparison of saved mask values, but does not establish that every listed numeric value is evaluated during a successful simulation. The model's missing library and data-dictionary dependencies still limit verification of compiled active parameters.
+
+\subsection{Closed-loop Simulink simulation sequence}\label{simulink-control-sequence}
+
+Figure~\ref{fig:simulink_closed_loop} summarizes the associated EV6 Simulink workflow. Unlike ROADVIEW's fixed recorded-torque inputs, the Simulink longitudinal driver receives a target speed and the vehicle's feedback speed. Its error generates accelerator/brake commands, which affect the torque-demand and front/rear allocation blocks. The calibrated 3-D allocation tables use speed, acceleration and signed torque, with traction and regenerative modes. The resulting torque request and vehicle dynamics determine the next feedback speed. The battery/power model is an additional electrical pathway whose exact connections depend on the active compiled Simulink configuration.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.985\linewidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex, font=\sffamily\scriptsize,
+  stage/.style={draw=EVNavy,line width=0.85pt,rounded corners=2.5pt,minimum height=0.98cm,inner sep=4pt,align=center,text centered,fill=EVNavy!5},
+  teal/.style={stage,draw=EVTeal!75!black,fill=EVTeal!12},
+  forward/.style={-{Latex[length=2.4mm]},line width=0.85pt,draw=EVNavy},
+  electric/.style={-{Latex[length=2.2mm]},line width=0.85pt,draw=EVTeal!75!black,densely dashed}
+]
+  \node[teal,text width=1.95cm] (demand) at (1.13,0)
+    {Reference speed\\$v_{\mathrm{ref}}$ (US06)};
+  \node[draw=EVNavy,line width=0.85pt,circle,minimum size=0.61cm,fill=white]
+    (sum) at (3.28,0) {$\Sigma$};
+  \node[stage,text width=2.08cm] (driver) at (5.48,0)
+    {Longitudinal driver\\accelerator and brake};
+  \node[stage,text width=2.10cm] (control) at (8.60,0)
+    {Supervisory control\\traction / regen\\3-D torque allocation};
+  \node[stage,text width=2.15cm] (plant) at (11.70,0)
+    {Drivetrain and tires\\EV6 vehicle plant};
+  \node[teal,text width=1.69cm] (response) at (14.54,0)
+    {Response\\$v_{\mathrm{sim}}$ and RPM};
+  \draw[forward] (demand.east) -- (sum.west);
+  \node[font=\sffamily\tiny,text=EVNavy] at (2.82,0.37) {$+$};
+  \draw[forward] (sum.east) -- (driver.west);
+  \node[font=\sffamily\tiny,text=EVNavy,fill=white,inner sep=1pt] at (4.25,0.35) {$e_v$};
+  \draw[forward] (driver.east) -- (control.west);
+  \draw[forward] (control.east) -- (plant.west);
+  \draw[forward] (plant.east) -- (response.west);
+
+  % Secondary electrical path, explicitly schematic rather than verified wiring.
+  \node[teal,text width=3.04cm] (battery) at (8.60,-2.12)
+    {Battery/electrical model\\power demand and correction\\\emph{schematic connection}};
+  \draw[electric] (control.south) -- (battery.north);
+  \draw[electric] (battery.east) -- (11.70,-2.12) -- (plant.south);
+
+  % Actual closed-loop path is routed below the electrical branch.
+  \draw[forward] (response.south) -- (14.54,-3.45) -- (3.28,-3.45) -- (sum.south);
+  \node[font=\sffamily\tiny,text=EVNavy,fill=white,inner sep=2pt]
+    at (5.43,-3.45) {simulated speed feedback to driver};
+  \node[font=\sffamily\tiny,text=EVNavy] at (2.94,-0.46) {$-$};
+\end{tikzpicture}}
+\caption{Conceptual closed-loop Simulink speed-following architecture. The prescribed speed demand and simulated vehicle speed form a driver error signal; the controller generates traction or braking commands. The dashed electrical branch is illustrative and is not a confirmed signal-level mapping of the unresolved compiled Simulink model.}
+\label{fig:simulink_closed_loop}
+\end{figure}
+
+\textbf{Fair comparison boundary.} An open-loop recorded-torque test isolates ROADVIEW vehicle-plant prediction under specified inputs; a closed-loop speed-following test evaluates driver, supervisory controller, drivetrain, and vehicle dynamics together. Their speed RMSE values are not interchangeable unless input conditions, output definitions, simulation windows, initial conditions, and parameter provenance match.
+
+\Needspace{17\baselineskip}\subsection{Python parameter sets tested}\label{python-parameter-sets-tested}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parameter}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Retained baseline}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Exploratory lower-error case}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Evidence / meaning}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Body mass & 2042.08 kg & Unchanged & Assumed EV6 curb mass; test mass unknown \\
+Drag coefficient, Cd & 0.28 & 0.36 & Single-parameter sensitivity; not identified EV6 Cd \\
+Frontal area, A & 2.25 m² & 2.25 m² & Inherited BMW reference value; not verified EV6 A \\
+Drag area, Cd × A & 0.630 m² & 0.810 m² & 28.6\% higher effective speed-squared resistance \\
+External effective Crr & 0.006 & 0.006 & Applied as wheel-resistance torque; not dyno setup \\
+Wheel radii & 0.3595--0.3596 m & Unchanged & From model/empirical effective rolling-radius work \\
+Wheel inertias & 3.0 F / 3.5 R kg·m² & Unchanged & Assumed per wheel; not measured inertias \\
+\end{longtable}
+
+Among the Cd values tested with these OTHER parameters held fixed, Cd = 0.36 gave the lowest observed speed RMSE over the investigated 330 s windows. No joint, unconstrained physical-parameter optimization was completed, and the tested values do not define a global optimum. Since drag enters ROADVIEW through Cd × A, Cd and A cannot be separately identified from this single longitudinal resistance term without external information.
+
+\Needspace{13\baselineskip}\subsection{Side-by-side Python versus Simulink evidence}\label{side-by-side-python-versus-simulink-evidence}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2300}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2100}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Quantity}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{ROADVIEW / Python}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Simulink / other MATLAB source}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comparability}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Chassis mass & 2042.08 kg, assumed & 2040 kg stored in Veh14DOF 3DOF and 6DOF bodies & 0.10\% numeric difference; active path uncompiled \\
+Effective inertial mass & ≈2142.63 kg = body + ΣJ/r² in near-rolling approximation & Earlier 1-D MAT-data fit ≈2151.4 kg, NOT active Simulink mass & ≈8.77 kg (0.41\%) model-based difference; not verified \\
+Cd and frontal area & 0.28/0.36; A = 2.25 m² & Cd = 0.30, A = 2.00 m² stored in both 14DOF body choices & CdA = 0.600 m² versus 0.630/0.810 m²; activity uncompiled \\
+Rolling resistance & External 0.006, applied as wheel torque & Selected MF tire blocks store QSY1 = 0.0069908; alternative Fiala Cr = 0.001 & Coefficients have DIFFERENT model meanings; no direct equivalence \\
+Wheel dynamic radius & 0.3595--0.3596 m effective & MF tire blocks store unloaded radius 0.309384 m, ReMax 0.3135 m & Different radius definitions; external tire-file dependency \\
+Wheel rotational inertia & 3.0 front / 3.5 rear kg·m² per wheel & MF wheel blocks store IYY = 0.78--0.80 kg·m² & Approximately 3.75--4.49x numeric difference; verify reflected inertia \\
+Final-drive / ratio & YAML first-gear × differential: 5.0 × 3.154 = 15.77; combustion powertrain bypassed & init\_EV6\_model.m sets EV6\_FinalDriveRatio and DiffRatio = 10.65 & 48.1\% nominal ratio difference, but Python ratio is inactive in direct-wheel injection \\
+Torque path & Recorded front/rear axle sums applied directly to four wheel states & Closed-loop driver + calibrated 3-D torque split + traction/regen gains & Fundamentally different input/control structure \\
+Battery \& power & No pack model exercised in this open-loop experiment & 77.4 kWh equivalent battery; nominal 697 V; empirical power correction & Not a common validation metric \\
+\end{longtable}
+
+Source definitions: Python values are read from \path{ev6_inertia_test_1p5.yaml} and \path{ev6_simulation_wheel_audit.py}; MATLAB values are from the EV6 calibration report, init\_EV6\_model.m and the earlier 1-D fit. "ACTIVE not recovered" means the authoritative Simulink model value has not been confirmed; it does not imply that the parameter is absent from the .slx file.
+
+
+\subsection{Actual offline SLX parameter audit: stored values and selected variants}
+\label{actual-offline-slx-parameter-audit}
+
+On 23 October 2026, the final package's SLX file was inspected directly as a ZIP/XML archive without invoking \texttt{load\_system}. The export covered \textbf{328/328 readable XML files}, \textbf{5,184 stored blocks}, and \textbf{4,618 parameter candidates} (4,700 total CSV records, including metadata). The figures below are \emph{stored block-mask entries in the supplied model}, not authoritative effective values for a fully compiled simulation. The decisive original audit fields are reproduced in the companion shortlist CSV.
+
+\begin{longtable}{@{}p{0.245\linewidth}p{0.24\linewidth}p{0.23\linewidth}p{0.230\linewidth}@{}}
+\toprule
+\textbf{Item} & \textbf{ROADVIEW / Python} & \textbf{Stored Simulink entry} & \textbf{Meaning and confidence}\\
+\midrule\endhead
+\bottomrule\endlastfoot
+Selected vehicle dynamics & Four-wheel tire/longitudinal dynamics & \texttt{Vehicle Dynamics}, SID 28554: \texttt{Veh14DOF} & Saved variant-selection label; execution not compiled \\
+14DOF chassis mass & 2042.08 kg assumed body mass & 2040 kg (3DOF and 6DOF body blocks; SIDs 29132 and 29146) & 2.08 kg, or $\sim$0.10\%, below Python; body modes need verification \\
+14DOF aerodynamic drag area & CdA = 0.630 m\textsuperscript{2} baseline; 0.810 diagnostic & Cd = 0.30, Af = 2.00 m\textsuperscript{2}, CdA = 0.600 m\textsuperscript{2} & 4.8\% below Python baseline and 25.9\% below diagnostic; not an EV6 Cd identification \\
+Selected tire branch & ROADVIEW nonlinear tire model & \texttt{Tires}, SID 29393: saved choice \texttt{0}; MF Tires = \texttt{0}, Fiala Tires = \texttt{1} & MF branch appears selected in saved model; external tire file may override masks \\
+Wheel inertias & 3.0/3.5 kg m\textsuperscript{2} per front/rear wheel & MF Combined Slip Wheel: 0.78--0.80 kg m\textsuperscript{2} & Large numerical difference; reflected motor/driveline inertia and total effective mass not established \\
+Tire radius & 0.3595--0.3596 m effective dynamic radius & MF \texttt{UNLOADED\_RADIUS} = 0.309384 m; vertical \texttt{ReMax} = 0.3135 m & \emph{Not equivalent radius definitions}; file \texttt{vdynPassCar.mat} may govern effective tire properties \\
+Rolling resistance & External Crr = 0.006 as tire resisting torque & MF tire \texttt{QSY1} = 0.0069908; Fiala alternative \texttt{Cr} = 0.001 & MF tire-model coefficients are not a directly equivalent scalar ROADVIEW Crr \\
+Other radius conversions & ROADVIEW uses its 0.3596 m effective wheel radius & \texttt{WheelRadius} gain = 0.3235; \texttt{1/tireRadius} gain = 1/0.3232; annotation says ``tire radius correction of 1.14'' & Must trace connected signals; these gains may belong to measurements or conversion paths, not the wheel plant \\
+Other chassis modes & Not applicable & 7DOF/longitudinal blocks use symbolic \texttt{ChassisVehMass}, \texttt{ChassisDragCoeff}, and \texttt{ChassisFrontalArea} & Values not resolved: associated data dictionary unavailable; do not substitute 14DOF values without checking \\
+\end{longtable}
+
+\paragraph{Specific high-priority evidence.}
+The saved 14DOF body blocks store an identical combination of \texttt{m=2040}, \texttt{Cd=.3}, and \texttt{Af=2} (\texttt{simulink/systems/system\_29111.xml} and \texttt{system\_29134.xml}). Accordingly, their stored CdA is \(0.600\,\mathrm{m^2}\), compared with \(0.630\,\mathrm{m^2}\) for the retained Python baseline and \(0.810\,\mathrm{m^2}\) for the lower-RMSE Python sensitivity. These are configuration differences, \emph{not} evidence that the experiments have matched inputs or that the adjusted Python Cd is physical.
+
+The MF tire blocks (\texttt{system\_29625.xml}, SIDs 29645--29652) store wheel inertias of 0.78--0.80 kg m\textsuperscript{2} and an unloaded tire radius of 0.309384 m. Numerically, these inertias are much smaller than Python's 3.0--3.5 kg m\textsuperscript{2}; however, the MF block also references \texttt{vdynPassCar.mat}, and the Simulink motor, differential and wheel systems can represent other inertial contributions. We must not infer total equivalent vehicle inertia from these isolated masks. Nor should the 0.309384 m unloaded radius be interpreted as an observed 14\% physical rolling-radius discrepancy against Python's \emph{effective} radius.
+
+Finally, the original model contains a free-text annotation about a ``tire radius correction of 1.14'' and separate radius conversion gains of 0.3235 and 1/0.3232. Because the offline CSV omits signal connectivity and evaluated workspace values, none of these is currently proven to be the effective rolling radius used by the 14DOF plant. Their existence nevertheless makes the wheel-speed-to-torque and speed-conversion paths a priority for manual inspection.
+
+\paragraph{Next verification needed.}
+Inspect the saved \texttt{Veh14DOF} choice and its 3DOF/6DOF body selection; confirm the \texttt{MF Tires} choice; read any applied \texttt{vdynPassCar.mat} values; locate the radius-correction annotation and adjacent gains in the model; and determine the actual road-load force used during the dynamometer test. Once the missing libraries and dictionary can be resolved, query \emph{compiled} parameters before drawing quantitative equivalence conclusions.
+
+\subsection{Which differences are large or important?}\label{which-differences-are-large-or-important}
+
+First, the apparent 15.77-versus-10.65 gearing discrepancy is numerically large (48.1\%) but NOT an explanation for the present Python speed error. The direct-wheel-torque experiment bypasses ROADVIEW\textquotesingle s BMW engine, torque converter and gearbox, while gearbox/driveshaft reflected inertias are zero in the current YAML. The active injected torque therefore does not traverse the 15.77 torque multiplier. Simulink\textquotesingle s documented 10.65 final drive belongs to its motor-to-axle model and must be evaluated in that signal path.
+
+Second, the 0.630-to-0.810 m² change in Python drag area is large (+28.6\%) and materially affects highway error. The saved 14DOF body choices each contain CdA = 0.600 m², but the compiled active parameters and wheel-force loading remain unverified. The archived IDM\_Script.m values (mass 1530 kg, radius 0.330 m, Cd 0.28, frontal area 2.51 m², rolling-resistance-like CRF 0.03) are labeled "Values based of CarSim D-Class Sedan"; they must not be misreported as EV6 Simulink plant parameters or EV6 dyno measurements.
+
+Third, the 1-D effective-mass fit and the simplified rotational-inertia equivalent of the Python model agree more closely than their corresponding body-mass numbers suggest. Assuming negligible longitudinal slip and no additional reflected inertias, Σ(Ji/ri²) = 100.55 kg and the Python effective mass is $\sim$2142.63 kg, compared with 2151.4 kg from earlier empirical longitudinal fitting. The difference is $\sim$8.77 kg, only 0.41\% of the fitted value. This is suggestive numerical consistency, NOT independent validation: the fitted mass, assumed wheel inertias and torque-channel meanings are uncertain, and the ROADVIEW tire model is nonlinear.
+
+Finally, do not rank the Python and Simulink speed RMSE numbers as though they were head-to-head experiments. The ROADVIEW 330 s comparisons are open-loop and driven by recorded torque; the reported final Simulink Run 004 speed RMSE of $\sim$0.332 m/s refers to a different simulation boundary, actively controlled driver, calibration procedure and evaluation length. A fair comparison must use the same input torque or speed demand, identical time window, initial conditions, parameter provenance and error definitions.
+
+\subsection{How to complete the active-parameter comparison}\label{how-to-complete-the-active-parameter-comparison}
+
+The successfully executed companion MATLAB script \path{audit_EV6_simulink_parameters.m} opens the \texttt{.slx} as an archive and reads its stored XML block descriptions without calling \texttt{load\_system} or executing any model callbacks. The change was necessary because the current local model cannot resolve \texttt{DdPassengerEv.sldd}, \texttt{DriveCycle2.mat}, dSPACE libraries and several System objects. The CSV records source-XML names, stored block identifiers, and candidate parameter expressions; it does \emph{not} resolve external data-dictionary values or determine which variants and blocks are active. An engineer must still trace active plant block paths and resolve parameter symbols from the correct workspace/dictionary before using the values in a physical comparison.
+
+Once active plant values are recovered, compare on a physically consistent basis: (i) body and equivalent longitudinal mass, (ii) CdA rather than Cd alone, (iii) the complete speed-dependent road-load law including whether aerodynamic resistance is double-counted, (iv) wheel radius and per-wheel/reflected inertia, and (v) motor-versus-wheel torque location and gear conversion. Only then repeat a matched-window benchmark with identical force/torque inputs to establish whether the two model implementations actually disagree.
+
+\section{Interpretation and limitations}\label{interpretation-and-limitations}
+
+\subsection{Interpretation of the drag sensitivity}\label{interpretation-of-the-drag-sensitivity}
+
+The same increased-drag configuration improves all four evaluated runs and materially reduces repeated highway acceleration bias. Nevertheless, when test settings are unknown, multiple parameter combinations can explain the observed longitudinal response. Cd, frontal area, rolling resistance, dynamometer load, torque measurement/scaling, tire losses, and equivalent inertia are not uniquely identified by these simulations. Treat Cd = 0.36 as an effective-resistance diagnostic case, not a revised Kia EV6 physical specification.
+
+\subsection{Required provenance before physical recalibration}\label{required-provenance-before-physical-recalibration}
+
+\textbf{What ``provenance'' means here.} Provenance is the traceable origin, definition and processing history of \emph{each experimental input and physical parameter}. A column name, a saved block-mask number or a good simulation fit is not sufficient proof of what a quantity physically represents. For example, \texttt{ActTqLF\_Nm} identifies a dSPACE-logged variable but does not tell us whether it is torque at the motor shaft, gearbox output, wheel hub or dynamometer roller---or whether it is a command or an estimate. The exact physical location determines whether we must apply a gear ratio, efficiency, sign conversion or none at all.
+
+\textbf{Why it is a prerequisite.} ROADVIEW calculates acceleration from wheel tractive force minus resistance. At a simplified level,
+\begin{equation}
+  m_{\mathrm{eff}}\dot v \simeq \frac{T_{\mathrm{wheel}}}{r}
+      -\underbrace{(A+Bv+Cv^2)}_{\substack{\text{dyno road load, if applied}\\\text{and expressed in newtons}}}
+      -F_{\mathrm{additional}}.
+  \label{eq:identifiability}
+\end{equation}
+The \emph{actual} load terms depend on whether the test used speed control, road-load simulation or another dynamometer mode. If torque is scaled incorrectly, simulated inertia differs, or dynamometer road load is unknown, increasing aerodynamic drag may reduce speed RMSE while masking the real discrepancy. This is \emph{parameter non-identifiability}: several different parameter combinations can reproduce similar speed traces without representing the same physical EV6.
+
+\begin{longtable}[]{@{}p{0.10\linewidth}p{0.34\linewidth}p{0.48\linewidth}@{}}
+\toprule
+\textbf{Priority} & \textbf{Primary-source evidence to obtain} & \textbf{Physical decision enabled} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{1} & Original dSPACE \texttt{Standards} model or \texttt{CDLogging} signal dictionary; torque-channel calculations, sensors and calibration & Confirm the four \texttt{ActTq*} signals' torque location; measured/commanded/estimated meaning; per-corner vs axle total; units, signs, sample alignment, gear ratio and efficiency. Decide whether direct wheel-torque injection is valid. \\
+\textbf{2} & 14 August 2026 dynamometer test sheet and controller configuration & Identify dynamometer mode; road-load coefficients $A,B,C$ and units/reference speed; coastdown identification; whether road-load resistance was applied at the rollers; programmed inertia, roller properties and any controller compensation. Avoid inventing or double-counting road load. \\
+\textbf{3} & Vehicle test sheet and measured hardware properties & Verify test mass with driver/equipment, tire size and inflation, effective loaded rolling radius, wheel inertia and where rotational inertia is already represented. Avoid counting wheel inertia twice. \\
+\textbf{4} & Resolved active Simulink configuration: linked dictionaries, MF tire file, active variants and library masks & Convert the offline SLX's \emph{stored} values into verified \emph{active} vehicle-plant values before interpreting ROADVIEW--Simulink differences in $C_d A$, rolling resistance, inertia or tire radius. \\
+\textbf{5} & An independent dyno cycle or clearly held-out portion of data & Validate one \emph{frozen} physically justified calibration without using the same trace to both choose and evaluate parameters. \\
+\end{longtable}
+
+\textbf{Evidence already recovered.} All four MAT files identify dSPACE ControlDesk 24.1 / SCALEXIO logging and a \texttt{Model Root/CDLogging} path, but the torque-channel descriptions and units fields are empty. That proves the logging application, \emph{not} the torque's sensing point. The supplied \texttt{DdDynoRefAll.sldd} provides no useful EV6 road-load settings; archived Bolt dynamometer scripts and a generic D-Class Sedan example are not traceable to the EV6 tests. The offline Simulink XML audit recovered candidate mask values but could not resolve compiled variants and external tire/data-dictionary sources.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+ >=Latex,font=\sffamily\scriptsize,
+ main/.style={draw=EVNavy,very thick,rounded corners=2pt,text centered,align=center,minimum height=0.82cm,fill=EVNavy!5,inner sep=5pt},
+ source/.style={main,draw=EVTeal!70!black,fill=EVTeal!12},
+ arrow/.style={->,very thick,draw=EVNavy}
+]
+ \node[source,text width=2.26cm] (logs) at (0,0) {dSPACE source model\\torque definitions};
+ \node[source,text width=2.35cm] (dyno) at (3.12,0) {Dyno setup file\\road load + inertia};
+ \node[source,text width=2.38cm] (physical) at (6.31,0) {Test vehicle values\\mass, tires, geometry};
+ \node[source,text width=2.35cm] (sim) at (9.50,0) {Active Simulink plant\\tire file + variants};
+ \node[main,text width=3.05cm] (gate) at (4.65,-2.18) {\textbf{Provenance check}\\units, torque location, sign\\dyno load and test inertia};
+ \node[main,text width=3.05cm,fill=EVTeal!8] (cal) at (9.50,-2.18) {Change one verified\\physical parameter\\then freeze model};
+ \node[main,text width=3.05cm] (val) at (9.50,-3.67) {Validate held-out run\\speed, wheel RPM\\and force residual};
+ \draw[thick,draw=EVNavy] (0,-1.04) -- (9.50,-1.04);
+ \draw[thick,draw=EVNavy] (logs.south) -- (0,-1.04);
+ \draw[thick,draw=EVNavy] (dyno.south) -- (3.12,-1.04);
+ \draw[thick,draw=EVNavy] (physical.south) -- (6.31,-1.04);
+ \draw[thick,draw=EVNavy] (sim.south) -- (9.50,-1.04);
+ \draw[arrow] (4.65,-1.04) -- (gate.north);
+ \draw[arrow] (gate.east) -- (cal.west);
+ \draw[arrow] (cal.south) -- (val.north);
+\end{tikzpicture}}
+\caption{Evidence-gated recalibration sequence. Source records establish what inputs and test loads physically mean; stored model numbers alone cannot clear the gate. Without the primary-source evidence, changes must be labeled an \emph{empirical sensitivity fit}, not identified EV6 physical parameters.}
+\label{fig:provenance_gate}
+\end{figure}
+
+\textbf{Practical calibration gate.} Preserve the original Cd $=0.28$ baseline and Cd $=0.36$ sensitivity case. Once torque definitions and dynamometer loading are verified, replace or correct a \emph{single} justified quantity, compare both highway and city cycles using consistent windows, and then evaluate an unused recording. If primary-source records cannot be obtained, continued optimization is still possible, but the resulting numbers must be reported as \emph{effective empirical calibration values} rather than physically measured vehicle properties.
+
+\subsection{Additional modeling cautions}\label{additional-modeling-cautions}
+
+\begin{itemize}
+\item
+  The selected YAML preserves donor-vehicle frontal area, suspension, and other parameters not comprehensively verified for the EV6.
+\item
+  The equal left/right torque split discards per-corner differences despite their presence in the raw recordings; source torque signal semantics must be established before selecting an interpretation.
+\item
+  The ROADVIEW built-in rolling-resistance term has different unit treatment from the explicit external torque term; the current YAML disables the built-in term, avoiding simultaneous application.
+\item
+  The baseline and sensitivity outputs are open-loop model diagnostics, not an end-to-end calibrated production EV6 vehicle model.
+\item
+  The full test recordings extend beyond 330 s; the reported 330-second comparisons are not full-cycle evaluations, and prior calibration and diagnostic work used multiple datasets.
+\end{itemize}
+
+\section{Conclusions and recommended next steps}\label{conclusions-and-recommended-next-steps}
+
+The ROADVIEW implementation can reproduce initial and lower-speed EV6 behavior closely, but the inherited baseline systematically overpredicts highway speed. Two highway recordings reveal nearly identical acceleration-residual patterns. Added modeled speed-squared resistance reduces both accumulated speed overprediction and the mean 215--300 s acceleration residual, while wheel-RPM comparison attributes most of the largest RPM mismatch to chassis-speed drift. Internal force-balance closure is numerically exact within roundoff. The available evidence supports a reproducible longitudinal simulation sensitivity study, not a uniquely identified EV6 aerodynamic or dynamometer road-load calibration.
+
+\subsection{Ordered action plan}\label{ordered-action-plan}
+
+\begin{itemize}
+\item
+  Freeze the original Cd = 0.28 YAML, the temporary Cd = 0.36 diagnostic variant, scripts, input manifests, output metrics, and plotting code under version control; retain raw experimental data under approved access rules.
+\item
+  Use the completed 328/328-XML offline Simulink audit to resolve the stored-versus-active plant values; request the 14 August 2026 dyno setup file, actual test mass, road-load mode/coefficients and dSPACE CDLogging torque definitions.
+\item
+  Only after primary-source verification, make one physically justified parameter or torque-input change at a time; rerun matched windows on Runs 001--004 and compare RMSE, acceleration residual, slip, and endpoint error.
+\item
+  Freeze the resulting model and evaluate a genuinely new test recording not used for parameter selection. Extend analysis beyond 330 s as warranted and verify corner-torque semantics before broader drivetrain integration.
+\end{itemize}
+
+Recommended decision gate: no claim of ``identified EV6 drag coefficient'' or ``measured missing dynamometer force'' until the road-load and torque provenance is documented. Model-consistency and sensitivity results may be communicated immediately with their stated assumptions.
+
+\section*{References and source artifacts}\addcontentsline{toc}{section}{References and source artifacts}\label{references-and-source-artifacts}
+
+1. Kia EV6 original research datasets: standards\_test\_08142026\_001.mat--004.mat, logged 14 Aug 2026; original source files held in laboratory workflow.
+
+2. Project scripts: \path{ev6_simulation_wheel_audit.py}, \path{ev6_wheel_force_balance_audit.py}, \path{ev6_inertia_test_1p5.yaml}, and earlier Python calibration and sensitivity scripts (Oct 2026).
+
+3. \path{EV6_ROADVIEW_Validation_Status_2026-10-15.md}; \path{EV6_Source_Provenance_Findings.md}; \path{EV6_ROADVIEW_Validation_Summary.md} (internal research notes).
+
+4. ROADVIEW open-source Python vehicle-dynamics model: \url{https://github.com/roadview-project/vehicle-dynamics} ; inspected modules VehicleDynamics.py, wheels.py, body.py, StaticParameters.py and CurrentStates.py.
+
+5. EV6 MATLAB/Simulink calibration project: \url{https://github.com/shao-lab-uga/ev6-model-calibration} (associated effort, not the validation model analyzed here).
+
+6. EV6 active-model setup: \url{https://github.com/shao-lab-uga/ev6-model-calibration/blob/main/scripts/initialization/init_EV6_model.m} ; model architecture: \url{https://github.com/shao-lab-uga/ev6-model-calibration/blob/main/docs/02-model-architecture.md}.
+
+7. Kia, 2023 EV6 specifications (nominal vehicle specifications, not evidence of test mass): \url{https://www.kiamedia.com/us/en/models/ev6/2023/specifications}
+
+\appendix
+\section{Reproducibility register}\label{appendix-a-reproducibility-register}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Artifact}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Purpose}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\path{ev6_simulation_wheel_audit.py} & Open-loop 1000 Hz measured-torque simulation; saves .npz and metrics JSON. \\
+\path{ev6_inertia_test_1p5.yaml} & Baseline parameter assumptions and direct-wheel torque configuration. \\
+\path{ev6_wheel_force_balance_audit.py} & Records longitudinal tire force, aero drag, acceleration and numerical force closure. \\
+\path{ev6_run001_wheel_validation_330s.npz} & Saved wheel/chassis comparison for highway Run 001. \\
+\path{ev6_run003_wheel_validation_330s.npz} & Saved wheel/chassis comparison for city Run 003. \\
+\texttt{run001\_cd0p28\_force\_balance\_100Hz.csv} and three analogous files (Runs 001/002, $C_d=0.28/0.36$) & Four saved highway force-balance datasets, each with a companion summary CSV and PNG. \\
+\path{EV6_Source_Provenance_Findings.md} & dSPACE source channel and dynamometer documentation audit. \\
+\path{audit_EV6_simulink_parameters.m} & Read-only offline SLX/XML candidate-parameter inventory; external dictionaries and active variants are not resolved. \\
+\end{longtable}
+
+Reproduction preconditions: Python environment containing ROADVIEW and required dependencies; the retained 100 Hz EV6 CSV files in results/ev6\_data/; and local copies of the configuration and scripts. Time windows, speed units, RPM conversion, external Crr and Cd must be stated for every reported run. Raw MAT recordings are excluded from the public project repository; confirm sharing permissions before publication.
+
+\section{MATLAB model-parameter extraction}\label{appendix-b-matlab-model-parameter-extraction}
+
+The companion \path{audit_EV6_simulink_parameters.m} uses MATLAB's ZIP and XML readers to inspect the stored SLX file directly. It requires neither successful Simulink model loading nor the installed dSPACE Real-Time target. In MATLAB R2024a, run:
+
+\begin{verbatim}
+audit_EV6_simulink_parameters
+\end{verbatim}
+
+Choose the \texttt{EV6\_LUT\_FourWheel\_EV6Battery77p4kWh\_PowerCorrected.slx} file. The script writes \texttt{...\_Offline\_Parameter\_Audit.csv} next to the selected model. It reports how many XML files and stored blocks were inspected. Its output includes \texttt{SourceXML}, \texttt{BlockName}, \texttt{BlockSID}, \texttt{BlockType}, \texttt{Parameter}, \texttt{RawValue}, and \texttt{MatchReason}.
+
+The 328/328-XML, 5,184-block offline run avoids the original audit's zero-block result caused by unresolved libraries, model callbacks, and dependent data. It extracts stored mask values and saved variant labels; it does not evaluate workspace expressions, external tire-file contents, linked data dictionaries, or the compiled active variant configuration. The present stored 14DOF body masks suggest m = 2040 kg and CdA = 0.600 m², and the MF tire masks store IYY = 0.78--0.80 kg m², but these are not yet validated compiled plant parameters. Resolve dependencies before claiming definitive EV6 Simulink mass, drag area, rolling resistance or effective wheel inertias. The separate errors referring to \texttt{dsrt.tlc}, \texttt{DdPassengerEv.sldd}, \texttt{DriveCycle2.mat}, \texttt{dsmpblib}, \texttt{LibPtSupervisoryCtrl}, and \texttt{RealSimPack/Depack/InterpSpeed} therefore remain model-dependency issues, not evidence of specific physical parameter values.
+
+For reproducibility, retain the selected SLX full path and the CSV alongside the ROADVIEW YAML and simulation reports; do not modify or save the Simulink model during this audit.
+
+\end{document}

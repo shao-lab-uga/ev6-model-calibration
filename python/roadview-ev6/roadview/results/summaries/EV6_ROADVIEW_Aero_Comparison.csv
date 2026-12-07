@@ -1,0 +1,5 @@
+cd,drag_area_m2,run003_speed_rmse_mps,run004_speed_rmse_mps,interpretation
+0.24,0.540,0.10423,0.10020,sensitivity
+0.28,0.630,0.08910,0.08625,original_baseline
+0.32,0.720,0.07495,0.07334,sensitivity
+0.36,0.810,0.06230,0.06201,exploratory_effective_resistance
