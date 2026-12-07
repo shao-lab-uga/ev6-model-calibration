@@ -1,9 +1,13 @@
-numpy
-pandas
-scipy
-matplotlib
-PyYAML
-tqdm
-munch
-plotly
-h5py
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+tqdm==4.70.1
+munch==4.0.0
+plotly==7.1.0
+h5py==3.16.0
+
+# ROADVIEW upstream source, pinned to verified Git commit
+vehicle_dynamics @ git+https://github.com/roadview-project/vehicle-dynamics.git@050e92ac440c529cf4c600cc18b4705881770c65
+
