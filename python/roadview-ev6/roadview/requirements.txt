@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+matplotlib
+PyYAML
+tqdm
+munch
+plotly
+h5py
