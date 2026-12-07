@@ -1,0 +1,89 @@
+﻿Priority,BlockName,BlockSID,Parameter,RawValue,SourceXML,Interpretation
+HIGH,Vehicle Dynamics [SID:28554],28554,LabelModeActiveChoice,Veh14DOF,simulink\systems\system_27162.xml,Saved selected label; not compiled confirmation
+HIGH,[model-level Annotation],,Name,With tire radius correction of 1.14,simulink\systems\system_27162.xml,Model annotation; unverified correction applied
+MEDIUM (gear-path only),Limited Slip Differential [SID:27763],27763,Ndiff,7.05,simulink\systems\system_27740.xml,Stored candidate; needs context and variant verification
+HIGH,1/tireRadius [SID:27850],27850,Gain,1/0.3232,simulink\systems\system_27844.xml,Stored conversion gain; inspect signal connections
+HIGH,WheelRadius [SID:27867],27867,Gain,0.3235,simulink\systems\system_27855.xml,Stored conversion gain; inspect signal connections
+HIGH,Vehicle Body 3DOF Dual Track [SID:29132],29132,m,2040,simulink\systems\system_29111.xml,Stored body mass; inspect body variant
+HIGH,Vehicle Body 3DOF Dual Track [SID:29132],29132,a,1.4,simulink\systems\system_29111.xml,Stored candidate; needs context and variant verification
+HIGH,Vehicle Body 3DOF Dual Track [SID:29132],29132,b,1.6,simulink\systems\system_29111.xml,Stored candidate; needs context and variant verification
+HIGH,Vehicle Body 3DOF Dual Track [SID:29132],29132,Af,2,simulink\systems\system_29111.xml,Stored body frontal area; inspect body variant
+HIGH,Vehicle Body 3DOF Dual Track [SID:29132],29132,Cd,.3,simulink\systems\system_29111.xml,Stored body drag coefficient; inspect body variant
+HIGH,Vehicle Body 6DOF [SID:29146],29146,m,2040,simulink\systems\system_29134.xml,Stored body mass; inspect body variant
+HIGH,Vehicle Body 6DOF [SID:29146],29146,a,1.4,simulink\systems\system_29134.xml,Stored candidate; needs context and variant verification
+HIGH,Vehicle Body 6DOF [SID:29146],29146,b,1.6,simulink\systems\system_29134.xml,Stored candidate; needs context and variant verification
+HIGH,Vehicle Body 6DOF [SID:29146],29146,Af,2,simulink\systems\system_29134.xml,Stored body frontal area; inspect body variant
+HIGH,Vehicle Body 6DOF [SID:29146],29146,Cd,.3,simulink\systems\system_29134.xml,Stored body drag coefficient; inspect body variant
+HIGH,Tires [SID:29393],29393,VariantControlMode,label,simulink\systems\system_29273.xml,Stored candidate; needs context and variant verification
+HIGH,Tires [SID:29393],29393,LabelModeActiveChoice,0,simulink\systems\system_29273.xml,Saved selected label; not compiled confirmation
+HIGH,Fiala Tires [SID:29404],29404,VariantControl,1,simulink\systems\system_29393.xml,Saved variant branch mapping
+HIGH,MF Tires [SID:29625],29625,VariantControl,0,simulink\systems\system_29393.xml,Saved variant branch mapping
+LOW (alternate variant),Fiala Tire1 [SID:29416],29416,IYY,0.740633832792491,simulink\systems\system_29404.xml,Stored MF wheel rotational inertia; external tire data may apply
+LOW (alternate variant),Fiala Tire1 [SID:29416],29416,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29404.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+LOW (alternate variant),Fiala Tire1 [SID:29416],29416,Cr,1e-3,simulink\systems\system_29404.xml,Alternative Fiala rolling parameter; NOT stored selected MF choice
+HIGH,Combined Slip Wheel 2DOF [SID:29645],29645,tireParamSet,C:\Program Files\MATLAB\R2024a\toolbox\vdynblks\vdynblksutilities\vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF [SID:29645],29645,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF [SID:29645],29645,MASS,56,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF [SID:29645],29645,IYY,0.8,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF [SID:29645],29645,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF1 [SID:29646],29646,tireParamSet,C:\Program Files\MATLAB\R2024a\toolbox\vdynblks\vdynblksutilities\vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF1 [SID:29646],29646,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF1 [SID:29646],29646,MASS,56,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF1 [SID:29646],29646,IYY,0.8,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF1 [SID:29646],29646,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF2 [SID:29647],29647,tireParamSet,C:\Program Files\MATLAB\R2024a\toolbox\vdynblks\vdynblksutilities\vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF2 [SID:29647],29647,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF2 [SID:29647],29647,MASS,54.96,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF2 [SID:29647],29647,IYY,0.78,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF2 [SID:29647],29647,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF3 [SID:29648],29648,tireParamSet,C:\Program Files\MATLAB\R2024a\toolbox\vdynblks\vdynblksutilities\vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF3 [SID:29648],29648,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF3 [SID:29648],29648,MASS,54.96,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF3 [SID:29648],29648,IYY,0.78,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF3 [SID:29648],29648,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF4 [SID:29649],29649,tireParamSet,vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF4 [SID:29649],29649,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF4 [SID:29649],29649,MASS,56,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF4 [SID:29649],29649,IYY,0.8,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF4 [SID:29649],29649,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF5 [SID:29650],29650,tireParamSet,vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF5 [SID:29650],29650,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF5 [SID:29650],29650,MASS,56,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF5 [SID:29650],29650,IYY,0.8,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF5 [SID:29650],29650,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF6 [SID:29651],29651,tireParamSet,vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF6 [SID:29651],29651,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF6 [SID:29651],29651,MASS,54.96,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF6 [SID:29651],29651,IYY,0.78,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF6 [SID:29651],29651,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+HIGH,Combined Slip Wheel 2DOF7 [SID:29652],29652,tireParamSet,vdynPassCar.mat,simulink\systems\system_29625.xml,MF tire external-file reference
+HIGH,Combined Slip Wheel 2DOF7 [SID:29652],29652,UNLOADED_RADIUS,0.309384029954441,simulink\systems\system_29625.xml,"Unloaded, NOT effective rolling radius; external tire data may apply"
+HIGH,Combined Slip Wheel 2DOF7 [SID:29652],29652,MASS,54.96,simulink\systems\system_29625.xml,Stored candidate; needs context and variant verification
+HIGH,Combined Slip Wheel 2DOF7 [SID:29652],29652,IYY,0.78,simulink\systems\system_29625.xml,Stored MF wheel rotational inertia; external tire data may apply
+HIGH,Combined Slip Wheel 2DOF7 [SID:29652],29652,QSY1,0.00699077564863536,simulink\systems\system_29625.xml,MF tire-model rolling-moment coefficient; not direct Python Crr
+MEDIUM,Vertical Wheel and Unsprung Mass Response [SID:29910],29910,m,13.37,simulink\systems\system_29625.xml,Stored body mass; inspect body variant
+MEDIUM,Vertical Wheel and Unsprung Mass Response [SID:29910],29910,ReMax,0.3135,simulink\systems\system_29625.xml,"Vertical tire effective-radius upper reference, NOT measured rolling radius"
+MEDIUM,Vertical Wheel and Unsprung Mass Response1 [SID:29911],29911,m,13.37,simulink\systems\system_29625.xml,Stored body mass; inspect body variant
+MEDIUM,Vertical Wheel and Unsprung Mass Response1 [SID:29911],29911,ReMax,0.3135,simulink\systems\system_29625.xml,"Vertical tire effective-radius upper reference, NOT measured rolling radius"
+MEDIUM,Vertical Wheel and Unsprung Mass Response2 [SID:29912],29912,m,13.37,simulink\systems\system_29625.xml,Stored body mass; inspect body variant
+MEDIUM,Vertical Wheel and Unsprung Mass Response2 [SID:29912],29912,ReMax,0.3135,simulink\systems\system_29625.xml,"Vertical tire effective-radius upper reference, NOT measured rolling radius"
+MEDIUM,Vertical Wheel and Unsprung Mass Response3 [SID:29913],29913,m,13.37,simulink\systems\system_29625.xml,Stored body mass; inspect body variant
+MEDIUM,Vertical Wheel and Unsprung Mass Response3 [SID:29913],29913,ReMax,0.3135,simulink\systems\system_29625.xml,"Vertical tire effective-radius upper reference, NOT measured rolling radius"
+MEDIUM,Vehicle Body 3DOF Single Track [SID:30459],30459,m,ChassisVehMass,simulink\systems\system_30436.xml,Stored body mass; inspect body variant
+MEDIUM,Vehicle Body 3DOF Single Track [SID:30459],30459,Af,ChassisFrontalArea,simulink\systems\system_30436.xml,Stored body frontal area; inspect body variant
+MEDIUM,Vehicle Body 3DOF Single Track [SID:30459],30459,Cd,ChassisDragCoeff,simulink\systems\system_30436.xml,Stored body drag coefficient; inspect body variant
+MEDIUM,Vehicle Body 3DOF Dual Track [SID:30488],30488,m,ChassisVehMass,simulink\systems\system_30473.xml,Stored body mass; inspect body variant
+MEDIUM,Vehicle Body 3DOF Dual Track [SID:30488],30488,Af,ChassisFrontalArea,simulink\systems\system_30473.xml,Stored body frontal area; inspect body variant
+MEDIUM,Vehicle Body 3DOF Dual Track [SID:30488],30488,Cd,ChassisDragCoeff,simulink\systems\system_30473.xml,Stored body drag coefficient; inspect body variant
+MEDIUM,Simple Longitudinal Wheel 1 [SID:30536:160],30536:160,TireLoadedRadius,WhlRearLoadedRadius,simulink\systems\system_30536_152.xml,7DOF/longitudinal symbolic parameter; dictionary required
+MEDIUM,Simple Longitudinal Wheel 1 [SID:30536:160],30536:160,C_rr,WhlRollingResistCnst,simulink\systems\system_30536_152.xml,7DOF/longitudinal symbolic resistance; dictionary required
+MEDIUM,Simple Longitudinal Wheel 2 [SID:30536:161],30536:161,TireLoadedRadius,WhlRearLoadedRadius,simulink\systems\system_30536_152.xml,7DOF/longitudinal symbolic parameter; dictionary required
+MEDIUM,Simple Longitudinal Wheel 2 [SID:30536:161],30536:161,C_rr,WhlRollingResistCnst,simulink\systems\system_30536_152.xml,7DOF/longitudinal symbolic resistance; dictionary required
+MEDIUM,Simple Longitudinal Wheel [SID:30536:249],30536:249,TireLoadedRadius,WhlFrontLoadedRadius,simulink\systems\system_30536_81.xml,7DOF/longitudinal symbolic parameter; dictionary required
+MEDIUM,Simple Longitudinal Wheel [SID:30536:249],30536:249,C_rr,WhlRollingResistCnst,simulink\systems\system_30536_81.xml,7DOF/longitudinal symbolic resistance; dictionary required
+MEDIUM,Simple Longitudinal Wheel1 [SID:30536:250],30536:250,TireLoadedRadius,WhlFrontLoadedRadius,simulink\systems\system_30536_81.xml,7DOF/longitudinal symbolic parameter; dictionary required
+MEDIUM,Simple Longitudinal Wheel1 [SID:30536:250],30536:250,C_rr,WhlRollingResistCnst,simulink\systems\system_30536_81.xml,7DOF/longitudinal symbolic resistance; dictionary required
+MEDIUM,Vehicle Body 1DOF Longitudinal [SID:30588],30588,m,ChassisVehMass,simulink\systems\system_30573.xml,Stored body mass; inspect body variant
+MEDIUM,Vehicle Body 1DOF Longitudinal [SID:30588],30588,Cd,ChassisDragCoeff,simulink\systems\system_30573.xml,Stored body drag coefficient; inspect body variant
+MEDIUM,Vehicle Body 1DOF Longitudinal [SID:30588],30588,Af,ChassisFrontalArea,simulink\systems\system_30573.xml,Stored body frontal area; inspect body variant
+MEDIUM (gear-path only),Limited Slip Differential [SID:39327],39327,Ndiff,7.05,simulink\systems\system_39304.xml,Stored candidate; needs context and variant verification

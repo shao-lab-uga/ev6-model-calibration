@@ -1,0 +1,5 @@
+run,cycle_type,Cd_0p28_speed_RMSE_mps,Cd_0p36_speed_RMSE_mps,evaluation_duration_s,notes
+001,highway,1.7422,0.7456,330,"Cd0p36 is diagnostic sensitivity, not physical Cd identification"
+002,highway,1.7261,0.7407,330,"Cd0p36 is diagnostic sensitivity, not physical Cd identification"
+003,lower-speed,0.1809,0.09197,330,"Cd0p36 is diagnostic sensitivity, not physical Cd identification"
+004,lower-speed,0.213719,0.118164,330,"Cd0p36 is diagnostic sensitivity, not physical Cd identification"
